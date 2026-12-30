@@ -822,7 +822,7 @@ class ProoflineClient(Operations):
         interval = 5.0
         lost = 0
         with _transport.review_wait_budget(timeout):
-            while timeout == 0 or (_transport.remaining() or 0) > 0:
+            while timeout > 0 and (_transport.remaining() or 0) > 0:
                 try:
                     last = self.get_review(organization_id, review_id)
                 except _transport.RetryDeadlineExceeded:
@@ -1407,7 +1407,7 @@ class AsyncProoflineClient(AsyncOperations):
         interval = 5.0
         lost = 0
         with _transport.review_wait_budget(timeout):
-            while timeout == 0 or (_transport.remaining() or 0) > 0:
+            while timeout > 0 and (_transport.remaining() or 0) > 0:
                 try:
                     last = await self.get_review(organization_id, review_id)
                 except _transport.RetryDeadlineExceeded:
